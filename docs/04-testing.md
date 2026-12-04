@@ -58,7 +58,7 @@ Environment (local): Windows 11, Chromium (Claude desktop browser pane), `python
 ## 4. Manual user testing (with at least one other person)
 | Tester | Date | Device / browser | Task given | Observation | Defect? | Fix |
 |--------|------|------------------|------------|-------------|---------|-----|
-| *(first name only, with consent)* | | | "Find where I went to school, then switch to Kazakh and send me a message." | | | |
+| Nurislam S. (classmate, agreed to be named) | 2026-12-04 | Own device, deployed site | Browse all pages, switch languages, try the contact form | Everything works and all required content is present; the visual design looks plain and unattractive | Yes — D-09 (usability/visual) | Redesign in iteration 2 (see `docs/03-design.md` §6) |
 
 ## 5. Defects and corrections
 | ID | Found by | Description | Fix (commit) |
@@ -70,6 +70,9 @@ Environment (local): Windows 11, Chromium (Claude desktop browser pane), `python
 | D-06 | Deployment | `deploy_ftp.py` offered plain FTP after a *wrong password* (530), not only after a TLS failure | 530 now stops with a clear message; plain-FTP fallback only for connection errors |
 | D-07 | Deployment | Files first uploaded into `htdocs/1_upload_now/` instead of `htdocs/` | Moved all items into `htdocs/` with the File Manager |
 | D-08 | Deployment | FTP login rejected (530) | Uploaded via File Manager; `.htaccess` created in the File Manager editor from the GitHub copy |
+| D-09 | User test | Visual design judged unattractive by tester | Iteration-2 redesign: gradient accent, profile card, stats, filter, card styling |
+| D-10 | Self-check after redesign | White text on pastel gradient in dark mode had low contrast | `--on-gradient` colour per theme |
+| D-11 | Self-check after redesign | Old CSS would stay cached for 7 days after re-upload | `?v=2` on asset URLs (DD-05) |
 | D-05 | Self-review | Russian text must not assume grammatical gender of the author | Neutral wording ("Гимназия окончена…", "Учусь…") |
 
 ## 6. Security and dependability review

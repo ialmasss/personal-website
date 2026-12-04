@@ -64,7 +64,10 @@
         } else {
           card = el("article", { "class": "card" });
         }
-        if (item.meta) card.appendChild(el("span", { "class": "meta" }, item.meta));
+        if (item.meta) {
+          card.setAttribute("data-cat", item.meta);
+          card.appendChild(el("span", { "class": "meta" }, item.meta));
+        }
         card.appendChild(el("h3", null, item.title));
         if (item.text) card.appendChild(el("p", null, item.text));
         if (item.href && item.linkText && isExternal(item.href)) {
@@ -91,6 +94,14 @@
         dl.appendChild(box);
       });
       return [dl];
+    },
+    stats: function (items) {
+      return items.map(function (item) {
+        var box = el("div", { "class": "stat" });
+        box.appendChild(el("div", { "class": "stat-value gradient-text" }, item.value));
+        box.appendChild(el("div", { "class": "stat-label" }, item.label));
+        return box;
+      });
     },
     chips: function (items) {
       var ul = el("ul", { "class": "chips" });
@@ -122,6 +133,35 @@
       host.textContent = "";
       nodes.forEach(function (n) { host.appendChild(n); });
     });
+    document.querySelectorAll("[data-filter-for]").forEach(buildFilter);
+  }
+
+  // Category buttons ("All", "Mathematics", …) that show/hide the cards of one grid.
+  function buildFilter(bar) {
+    var grid = document.getElementById(bar.getAttribute("data-filter-for"));
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-cat]"));
+    var counts = {};
+    cards.forEach(function (c) {
+      var cat = c.getAttribute("data-cat");
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+
+    function select(cat) {
+      cards.forEach(function (c) { c.hidden = cat !== "" && c.getAttribute("data-cat") !== cat; });
+      bar.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === cat));
+      });
+    }
+
+    bar.textContent = "";
+    [""].concat(Object.keys(counts)).forEach(function (cat) {
+      var button = el("button", { type: "button", "data-cat": cat }, cat || I18N.t("ui.filterAll"));
+      button.appendChild(el("span", { "class": "count" }, String(cat ? counts[cat] : cards.length)));
+      button.addEventListener("click", function () { select(cat); });
+      bar.appendChild(button);
+    });
+    select("");
   }
 
   /* ---------- navigation ---------- */

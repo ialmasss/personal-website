@@ -74,8 +74,8 @@ check("C-02", "No empty translation strings",
   if (!/[әғқңөұүһі]/i.test(kk)) problems.push("kk text contains no Kazakh-specific letters");
   const en = Object.fromEntries(strings(CONTENT.en, "", []));
   for (const lang of ["kk", "ru"]) {
-    // technology names (card meta, skills) are proper nouns and stay the same in every language
-    strings(CONTENT[lang], "", []).filter(([p]) => !/\.meta$|\.skills\./.test(p)).forEach(([p, v]) => {
+    // technology names (card meta, skills, profile tags) are proper nouns and stay the same in every language
+    strings(CONTENT[lang], "", []).filter(([p]) => !/\.meta$|\.skills\.|\.tags\./.test(p)).forEach(([p, v]) => {
       if (v === en[p] && /[a-z]{4,}\s[a-z]{4,}/i.test(v) && !/TODO/.test(v)) problems.push(`${lang}${p} is identical to English`);
     });
   }

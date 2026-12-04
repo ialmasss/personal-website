@@ -15,13 +15,15 @@ window.SITE_CONTENT = {
      ҚАЗАҚША
      ====================================================================== */
   kk: {
-    site: { name: "Алмас Жақсыбай", role: "ҚБТУ, Ақпараттық жүйелер" },
+    site: { name: "Алмас Жақсыбай", role: "ҚБТУ, Ақпараттық жүйелер", initials: "АЖ" },
     ui: {
       skip: "Негізгі мазмұнға өту",
       navLabel: "Негізгі мәзір",
       langLabel: "Тілді таңдау",
       menu: "Мәзір",
-      external: "(жаңа бетте ашылады)"
+      external: "(жаңа бетте ашылады)",
+      filterAll: "Барлығы",
+      filterLabel: "Санат бойынша сүзу"
     },
     nav: {
       home: "Басты бет",
@@ -47,6 +49,11 @@ window.SITE_CONTENT = {
       lead: "ҚБТУ-да «Ақпараттық жүйелер» мамандығы бойынша оқимын. Java және Spring Boot арқылы бэкенд-қосымшалар жасаймын.",
       ctaPrimary: "Жобаларды көру",
       ctaSecondary: "Хабарласу",
+      tags: { items: ["ҚБТУ · SITE", "Ақпараттық жүйелер", "Java · Spring Boot", "Ақтау → Алматы"] },
+      stats: {
+        heading: "Қысқаша сандармен",
+        items: [{ value: "21", label: "ҚБТУ-дағы пән" }, { value: "3", label: "таңдаулы жоба" }, { value: "11", label: "дағды мен технология" }, { value: "3", label: "сайт тілі" }]
+      },
       aboutHeading: "Мен туралы",
       about: "Ақтаудағы №13 гимназияны «Алтын белгі» белгісімен бітірдім. Қазір Қазақстан-Британ техникалық университетінің Ақпараттық технологиялар және инженерия мектебінде (SITE) «Ақпараттық жүйелер» мамандығы бойынша оқимын. Жобаларымның көбі — Java және Spring Boot негізіндегі бэкенд-сервистер: нақты уақыттағы чат және жұмысқа өтінімдерді бақылау жүйесі. Бос уақытымда футбол ойнаймын және кітап оқимын. Мақсатым — шетелде магистратурада оқу және бағдарламалық инженер болып жұмыс істеу.",
       explore: {
@@ -207,13 +214,15 @@ window.SITE_CONTENT = {
      РУССКИЙ
      ====================================================================== */
   ru: {
-    site: { name: "Алмас Жаксыбай", role: "КБТУ, Информационные системы" },
+    site: { name: "Алмас Жаксыбай", role: "КБТУ, Информационные системы", initials: "АЖ" },
     ui: {
       skip: "Перейти к содержимому",
       navLabel: "Главное меню",
       langLabel: "Выбор языка",
       menu: "Меню",
-      external: "(откроется в новой вкладке)"
+      external: "(откроется в новой вкладке)",
+      filterAll: "Все",
+      filterLabel: "Фильтр по категории"
     },
     nav: {
       home: "Главная",
@@ -239,6 +248,11 @@ window.SITE_CONTENT = {
       lead: "Учусь в КБТУ на специальности «Информационные системы». Создаю бэкенд-приложения на Java и Spring Boot.",
       ctaPrimary: "Смотреть проекты",
       ctaSecondary: "Связаться",
+      tags: { items: ["КБТУ · SITE", "Информационные системы", "Java · Spring Boot", "Актау → Алматы"] },
+      stats: {
+        heading: "Коротко в цифрах",
+        items: [{ value: "21", label: "дисциплина в КБТУ" }, { value: "3", label: "избранных проекта" }, { value: "11", label: "навыков и технологий" }, { value: "3", label: "языка сайта" }]
+      },
       aboutHeading: "Обо мне",
       about: "За плечами — гимназия №13 в Актау и знак «Алтын белгі». Сейчас учусь в Казахстанско-Британском техническом университете, в Школе информационных технологий и инженерии (SITE), на специальности «Информационные системы». Большинство моих проектов — бэкенд-сервисы на Java и Spring Boot: чат в реальном времени и трекер откликов на вакансии. В свободное время играю в футбол и читаю книги. Цель — магистратура за рубежом и работа инженером-программистом.",
       explore: {
@@ -399,13 +413,15 @@ window.SITE_CONTENT = {
      ENGLISH
      ====================================================================== */
   en: {
-    site: { name: "Almas Zhaksybay", role: "KBTU, Information Systems" },
+    site: { name: "Almas Zhaksybay", role: "KBTU, Information Systems", initials: "AZ" },
     ui: {
       skip: "Skip to content",
       navLabel: "Main menu",
       langLabel: "Choose language",
       menu: "Menu",
-      external: "(opens in a new tab)"
+      external: "(opens in a new tab)",
+      filterAll: "All",
+      filterLabel: "Filter by category"
     },
     nav: {
       home: "Home",
@@ -431,6 +447,11 @@ window.SITE_CONTENT = {
       lead: "Information Systems student at KBTU. I build backend applications with Java and Spring Boot.",
       ctaPrimary: "See my projects",
       ctaSecondary: "Get in touch",
+      tags: { items: ["KBTU · SITE", "Information Systems", "Java · Spring Boot", "Aktau → Almaty"] },
+      stats: {
+        heading: "In numbers",
+        items: [{ value: "21", label: "courses at KBTU" }, { value: "3", label: "featured projects" }, { value: "11", label: "skills and tools" }, { value: "3", label: "site languages" }]
+      },
       aboutHeading: "About me",
       about: "I graduated from Gymnasium No. 13 in Aktau with the Altyn Belgi award. Now I study Information Systems at the School of Information Technology and Engineering (SITE) of the Kazakh-British Technical University. Most of my projects are backend services in Java and Spring Boot — a real-time chat and a job application tracker. In my free time I play football and read books. My goal is a master's degree abroad and a career as a software engineer.",
       explore: {
