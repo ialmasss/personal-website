@@ -79,5 +79,5 @@
 ## 7. Iterations and supervision checkpoints
 | Iteration | Goal | Delivered | Changes after teacher checkpoint *(fill in)* |
 |-----------|------|-----------|----------------------------------------------|
-| 1 | Foundations: docs, skeleton, styles, i18n | Backlog items 1–5 | e.g. "Teacher asked to add year of study to Education → FR-02 updated" |
-| 2 | Content, quality and launch | Backlog items 6–11 | |
+| 1 | Foundations: docs, skeleton, styles, i18n | Backlog items 1–5 | *(fill in after checkpoint)* |
+| 2 | Content, quality and launch | Backlog items 6–11; real content in 3 languages; year of study and dates left out (not needed, less personal data) | *(fill in after checkpoint)* |

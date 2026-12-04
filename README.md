@@ -1,9 +1,10 @@
-# Personal Website — TSIS #01 (Software Engineering, KBTU)
+# Personal Website — Almas Zhaksybay (TSIS #01, Software Engineering, KBTU)
 
 A trilingual (Kazakh / Russian / English) personal website built through a documented
 vibe-coding workflow: requirements → design → coding → testing → launch.
 
-- **Live (HTTPS):** `https://<your-subdomain>.free.nf` *(fill in after deployment — see `docs/06-deployment.md`)*
+- **Live (HTTPS):** *added after deployment to InfinityFree — see `docs/06-deployment.md`*
+- **Repository:** https://github.com/ialmasss/personal-website
 - **Hosting:** InfinityFree free plan + free InfinityFree subdomain
 - **Stack:** semantic HTML5, plain CSS (custom properties, no framework), vanilla JavaScript. No build step, no npm runtime dependencies.
 

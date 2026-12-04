@@ -28,7 +28,7 @@ files and IDs (e.g. "fix AC-07 in `src/assets/js/main.js`, keep rules in AGENTS.
 | 2 | Implementation | (same session) | Pages, CSS, i18n.js, main.js, content.js, .htaccess | ☐ |
 | 3 | Testing | (same session) | `tests/check.mjs` (12 checks) + browser test of switching, mobile, form | ☐ |
 | 4 | Debugging | (same session) | Fixed Windows "Filename too long" (`core.longpaths`), removed dead code in C-06 | ☐ |
-| 5 | Content | *My message with real facts (major, school, subjects, hobbies, plans)* | Filled kk/ru/en content, removed TODOs | ☐ |
+| 5 | Content | Real facts: name, SITE / Information Systems, Gymnasium No. 13 Aktau, 21 subjects, projects *real-time chat* and *jobflow*, football, reading, Altyn Belgi, master's abroad, e-mail, GitHub, repo URL | Wrote kk/ru/en content; took project descriptions from the projects' own GitHub READMEs instead of inventing them; did not invent year of study, dates or clubs (not provided) | ☐ |
 | 6 | Review | *"Review the repo against docs/01-requirements.md, security, accessibility and maintainability. List findings with file:line."* | ☐ | ☐ |
 | 7 | Refactoring | *Apply accepted review findings* | ☐ | ☐ |
 
@@ -47,6 +47,6 @@ the source). **Verify each finding yourself** before accepting it.
 ## 5. Generated-code inspection (T4)
 - Dependencies: none (no npm packages, no CDN). ✔
 - Unused code: removed dead branch in `tests/check.mjs` C-06. ✔
-- Placeholder text: all remaining `TODO:` markers are caught by check C-03. ☐ must reach 0 before release.
+- Placeholder text: all `TODO:` markers replaced; check C-03 passes. ✔
 - Fabricated claims: none — facts only from the author. ✔
 - Secrets: none in the repository. ✔
