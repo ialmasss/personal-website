@@ -18,7 +18,9 @@ git archive --format=zip -o release-v1.0.0.zip HEAD:src     # backup of exactly 
 delete the default `index2.html` → upload every file and folder from `src/` (including the hidden `.htaccess`
 and the `assets/` folder). The zip from step 2 can be uploaded and extracted in place.
 
-**Option B — FTP (FileZilla):** host/user/password from *Account → FTP Details* (keep them in your
+**Option B — script:** `python tools/deploy_ftp.py` (host `ftpupload.net`, user `if0_43611968`; the password is typed at the prompt, TLS is tried first).
+
+**Option C — FTP (FileZilla):** host/user/password from *Account → FTP Details* (keep them in your
 password manager, never in the repo) → upload the contents of `src/` into `/htdocs/`.
 
 ## 4. Post-deployment checks (record results in `docs/04-testing.md`)
@@ -32,7 +34,7 @@ password manager, never in the repo) → upload the contents of `src/` into `/ht
 ## 5. Launch record
 | Item | Value |
 |------|-------|
-| Public URL | `https://…` |
+| Public URL | `https://almaszhaksybay.infinityfree.me` |
 | Final commit | `git rev-parse --short HEAD` → `…` |
 | Release tag | `v1.0.0` |
 | Launch date | |

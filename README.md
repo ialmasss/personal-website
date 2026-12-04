@@ -3,7 +3,7 @@
 A trilingual (Kazakh / Russian / English) personal website built through a documented
 vibe-coding workflow: requirements → design → coding → testing → launch.
 
-- **Live (HTTPS):** *added after deployment to InfinityFree — see `docs/06-deployment.md`*
+- **Live (HTTPS):** https://almaszhaksybay.infinityfree.me
 - **Repository:** https://github.com/ialmasss/personal-website
 - **Hosting:** InfinityFree free plan + free InfinityFree subdomain
 - **Stack:** semantic HTML5, plain CSS (custom properties, no framework), vanilla JavaScript. No build step, no npm runtime dependencies.
@@ -21,6 +21,7 @@ src/                    → the release; upload the CONTENTS of this folder to I
 docs/                   → engineering evidence for the report (T1–T8)
   diagrams/             → editable Mermaid / PlantUML sources
 tests/check.mjs         → automated static checks (node, no dependencies)
+tools/deploy_ftp.py     → uploads src/ to InfinityFree htdocs/ (asks for the FTP password, never stores it)
 AGENTS.md               → instructions for AI coding agents working in this repo
 ```
 
