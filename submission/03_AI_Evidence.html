@@ -6,15 +6,19 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #c
 .prompt{background:#eef2ff;border-left:4px solid #4338ca;padding:8px 12px;white-space:pre-wrap;font-family:Consolas,monospace;font-size:9.5pt}
 .reply{background:#f8fafc;border-left:4px solid #0f766e;padding:8px 12px;white-space:pre-wrap;font-size:10pt;margin:6px 0}
 .tools{font-family:Consolas,monospace;font-size:8.5pt;color:#334155;white-space:pre-wrap;background:#f1f5f9;padding:6px 10px}
+.clar{background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4338ca;padding:8px 12px;white-space:pre-wrap;font-size:10.5pt}
 .eval{background:#fffbeb;border-left:4px solid #d97706;padding:8px 12px}
 .meta{color:#555;font-size:9.5pt}
 </style></head><body>
 <h1>03_AI_Evidence — TSIS #01 Personal Website</h1>
 <p class='meta'>Software Engineering · KBTU · Zhaksybay Almas · generated from the exported session transcript on 2026-12-04</p>
 <table><tr><th>Platform</th><td>Claude Code — Claude desktop app (Windows), Code tab</td></tr><tr><th>Model</th><td>Claude Opus 5.5 (claude-opus-5-5)</td></tr><tr><th>Date</th><td>2026-12-04</td></tr><tr><th>Exchanges</th><td>7 prompts typed by the student (≥ 6 required)</td></tr><tr><th>Course rule</th><td>Full AI use allowed</td></tr></table>
-<p>Each exchange shows the <b>exact prompt</b>, the assistant's <b>complete written responses</b>, the <b>actions</b> it performed with tools (commands, file edits, browser steps), and <b>my evaluation</b>. Raw tool outputs are omitted for length; they are in the exported transcript (available on request). The AI-use record table and review decisions are in docs/05-ai-workflow.md.</p>
+<p>Each exchange shows the <b>exact prompt</b>, the assistant's <b>complete written responses</b>, the <b>actions</b> it performed with tools (commands, file edits, browser steps), and <b>my evaluation</b>. Raw tool outputs are omitted for length; they are in the exported transcript (available on request). The AI-use record table and review decisions are in docs/05-ai-workflow.md.</p><p><b>About the prompts.</b> I typed my prompts in Russian, quickly, as in a normal working session. For readability each exchange first gives an <i>English translation / clarified wording</i> that I wrote afterwards; directly below it is the <i>original prompt, verbatim and unedited</i> (typos included) — this original is exactly what the AI received.</p>
+<h2>Summary of exchanges</h2><table><tr><th>#</th><th>Tasks</th><th>Goal</th><th>Result</th><th>Decision</th></tr><tr><td>1</td><td>T1, T3, T4, T6, T8</td><td>Build the whole project from the assignment</td><td>Docs T1–T3, 7 pages, i18n, checks, repo with commits</td><td>Accepted; later found the PDF was read only partly → re-read</td></tr><tr><td>2</td><td>T2, T5</td><td>Fill in real personal content in 3 languages</td><td>Trilingual content; projects from my READMEs</td><td>Accepted after my review; check C-04 corrected</td></tr><tr><td>3</td><td>T8</td><td>Delegate deployment with my password</td><td>Refused for security; safer options</td><td>Accepted</td></tr><tr><td>4</td><td>T8</td><td>Understand the SSL page</td><td>Wrong .com domain identified; free subdomain used</td><td>Accepted</td></tr><tr><td>5</td><td>T6, T8</td><td>Fix FTP 530 failure</td><td>Script stops on 530; manual-upload folders</td><td>Corrected (script was unsafe)</td></tr><tr><td>6</td><td>T8</td><td>Finish deployment in the browser</td><td>Files moved to htdocs, .htaccess, live checks</td><td>Accepted, verified on live site</td></tr><tr><td>7</td><td>T6, T7</td><td>Submission, redesign after user test, reflection</td><td>Redesign, review R-1…R-5, report, evidence</td><td>Accepted with verification</td></tr></table>
 <h2>Exchange 1 — Planning + implementation</h2><p class='meta'>2026-12-04 11:15:58 UTC</p>
-<p><b>Prompt (exact):</b></p><div class='prompt'>@&quot;C:\Users\Almas\Downloads\Lesson #14 - Software Engineering - TSIS #01.pdf&quot;
+<p><b>Prompt — English translation / clarified wording</b> <span class='meta'>(written afterwards for readability; not sent to the AI)</span>:</p><div class='clar'>(Attached: the TSIS #01 assignment PDF.)
+Following the requirements in this file, build the personal website. Also create a Git repository, organise it into logical parts and make roughly 10–15 commits. Follow every condition of the assignment and deploy the site to the hosting provider named in the file.</div>
+<p><b>Original prompt — verbatim, unedited</b> <span class='meta'>(typed in Russian; exactly what the AI received)</span>:</p><div class='prompt'>@&quot;C:\Users\Almas\Downloads\Lesson #14 - Software Engineering - TSIS #01.pdf&quot;
 вот по этим условиям сделай сайт
 и еще создай репо и раздели на некоторые части
 и сделай примерно 10-15 коммитов 
@@ -128,7 +132,15 @@ browser.preview_stop:
 app.wrap_up: </div>
 <p><b>My evaluation:</b></p><div class='eval'>Accepted. The agent read the PDF, chose a static multi-page site with client-side i18n, created the repository and 14 meaningful commits, and refused to invent personal facts (TODO markers + release check). Problem found later: the first PDF read stopped before the &#x27;Submission details&#x27; pages; corrected in exchange 7.</div>
 <h2>Exchange 2 — Content</h2><p class='meta'>2026-12-04 11:38:53 UTC</p>
-<p><b>Prompt (exact):</b></p><div class='prompt'>1.Zhaksybay Almas (Жақсыбай Алмас)
+<p><b>Prompt — English translation / clarified wording</b> <span class='meta'>(written afterwards for readability; not sent to the AI)</span>:</p><div class='clar'>Here is my personal information for the website:
+1. Name: Zhaksybay Almas (Жақсыбай Алмас). Faculty: SITE (School of Information Technology and Engineering); major: Information Systems. School: Gymnasium No. 13, Aktau.
+Completed disciplines: the 21 KBTU courses listed in the original (Calculus 1 … Software Engineering).
+Projects: a real-time chat application and JobFlow.
+Hobbies and achievements: football, reading books, the Altyn Belgi award.
+Future plans: a master&#x27;s degree abroad (Europe or USA), then work as a software engineer at a large company.
+Contacts: e-mail and GitHub profile.
+2. Repository for the project: https://github.com/ialmasss/personal-website</div>
+<p><b>Original prompt — verbatim, unedited</b> <span class='meta'>(typed in Russian; exactly what the AI received)</span>:</p><div class='prompt'>1.Zhaksybay Almas (Жақсыбай Алмас)
 faculty: SITE(School of Information Technology and Engineering) specialty: IS (Information Systems)
 school: 13 гимназия , city: Aktau (Ақтау)
 disciplines: Calculus 1, Information and Communication Technologies, Linear Algebra for Engineers, Programming Principles I, Calculus 2, Discrete Structures, Programming Principles II, Algorithms and Data Structures, Computer Architecture, Databases, Statistics, IT infrastructure and Computer Networks, Artificial Intelligence: Fundamentals and Applications (Based on Huawei AI), Object-Oriented Programming and Design, Web Development, Backend Framework. Spring, Basics of Information Systems, Cyber Security Fundamentals, Fundamentals of Business for Information Systems, Mobile Application Development with Flutter 1, Software Engineering
@@ -188,7 +200,8 @@ browser.preview_stop:
 app.wrap_up: </div>
 <p><b>My evaluation:</b></p><div class='eval'>Accepted after review. Project descriptions were taken from my own GitHub READMEs, not invented. The agent left out facts I had not given (year of study, clubs). It also caught that its own check C-04 was too strict and fixed it. I re-read all three languages.</div>
 <h2>Exchange 3 — Deployment question</h2><p class='meta'>2026-12-04 11:57:56 UTC</p>
-<p><b>Prompt (exact):</b></p><div class='prompt'>если я отправлю данные аккаунта можешь за меня сделать</div>
+<p><b>Prompt — English translation / clarified wording</b> <span class='meta'>(written afterwards for readability; not sent to the AI)</span>:</p><div class='clar'>If I send you my hosting account credentials, can you do the deployment for me?</div>
+<p><b>Original prompt — verbatim, unedited</b> <span class='meta'>(typed in Russian; exactly what the AI received)</span>:</p><div class='prompt'>если я отправлю данные аккаунта можешь за меня сделать</div>
 <p><b>Response (complete text):</b></p>
 <div class='reply'>Нет, логин и пароль присылать не надо: входить в аккаунты по вашему паролю я не могу. К тому же пароль, отправленный в чат, остаётся в истории переписки. Если уже где-то его отправили, лучше смените.
 
@@ -201,7 +214,9 @@ app.wrap_up: </div>
 Удобнее всего совместить: создать аккаунт и SSL по варианту 1, а загрузить файлы по варианту 2. Скажите, с чего начать: открыть сайт в браузере или сразу написать скрипт.</div>
 <p><b>My evaluation:</b></p><div class='eval'>Accepted. The agent refused to log in with my password (security) and proposed safer options: I sign in myself, and an FTP script that asks for the password locally.</div>
 <h2>Exchange 4 — Deployment debugging (SSL page)</h2><p class='meta'>2026-12-04 12:14:37 UTC</p>
-<p><b>Prompt (exact):</b></p><div class='prompt'>что тут делать
+<p><b>Prompt — English translation / clarified wording</b> <span class='meta'>(written afterwards for readability; not sent to the AI)</span>:</p><div class='clar'>(Attached: screenshot of the InfinityFree SSL certificate page.)
+What should I do on this page? Can you continue the deployment yourself from here?</div>
+<p><b>Original prompt — verbatim, unedited</b> <span class='meta'>(typed in Russian; exactly what the AI received)</span>:</p><div class='prompt'>что тут делать
 можешь дальше сам делать?</div>
 <p><b>Response (complete text):</b></p>
 <div class='reply'>На этой странице пока ничего нажимать не нужно. Судя по всему, вы добавили домен не в том порядке.
@@ -250,7 +265,9 @@ terminal__run_in_terminal:
 app.wrap_up: </div>
 <p><b>My evaluation:</b></p><div class='eval'>Accepted. It explained that the .com domain was wrong (not owned, &#x27;Hosted on: Not Found&#x27;) and gave correct steps for a free subdomain.</div>
 <h2>Exchange 5 — Debugging (FTP 530)</h2><p class='meta'>2026-12-04 12:41:45 UTC</p>
-<p><b>Prompt (exact):</b></p><div class='prompt'>&lt;pasted_content id=&quot;27dd&quot;&gt;
+<p><b>Prompt — English translation / clarified wording</b> <span class='meta'>(written afterwards for readability; not sent to the AI)</span>:</p><div class='clar'>(Pasted: terminal output of tools/deploy_ftp.py.)
+The FTP upload failed with &quot;530 Login authentication failed&quot;. Alternatively, send me the files and I will upload them through the hosting website myself — I could not find the SSL settings.</div>
+<p><b>Original prompt — verbatim, unedited</b> <span class='meta'>(typed in Russian; exactly what the AI received)</span>:</p><div class='prompt'>&lt;pasted_content id=&quot;27dd&quot;&gt;
 PS C:\Users\Almas\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\1f05b007-94ee-467c-9675-3728ca2d564b\9ac59dba-f9ea-4ee7-b7c9-c9b54ca93d0d\scratch-2026-12-04-c6f636\tsis1-website&gt; python tools/deploy_ftp.py
 FTP password for if0_43611968@ftpupload.net:
 TLS connection failed: 530 Login authentication failed
@@ -315,7 +332,8 @@ Bash: Prepare upload folders in Downloads, commit and push fix
 app.wrap_up: </div>
 <p><b>My evaluation:</b></p><div class='eval'>Corrected. The agent admitted its script wrongly offered unencrypted FTP after an authentication error, fixed it, and prepared manual-upload folders instead.</div>
 <h2>Exchange 6 — Deployment (agent in browser)</h2><p class='meta'>2026-12-04 12:50:58 UTC</p>
-<p><b>Prompt (exact):</b></p><div class='prompt'>вообщем я зашел аккаунт через твой браузер сам сделай</div>
+<p><b>Prompt — English translation / clarified wording</b> <span class='meta'>(written afterwards for readability; not sent to the AI)</span>:</p><div class='clar'>I have signed in to my hosting account in your built-in browser. Please complete the deployment yourself.</div>
+<p><b>Original prompt — verbatim, unedited</b> <span class='meta'>(typed in Russian; exactly what the AI received)</span>:</p><div class='prompt'>вообщем я зашел аккаунт через твой браузер сам сделай</div>
 <p><b>Response (complete text):</b></p>
 <div class='reply'>No SSL work needed: InfinityFree says free subdomains are automatically covered by its system-wide certificate. Now the File Manager.</div>
 <div class='reply'>The File Manager&#x27;s &quot;Upload&quot; button opens a system file picker, and I can&#x27;t use that from here. So I&#x27;ll feed it the files from your public GitHub repo directly. First, opening `htdocs`:</div>
@@ -385,7 +403,11 @@ browser.browser_batch: navigate; tabs_select
 app.wrap_up: </div>
 <p><b>My evaluation:</b></p><div class='eval'>Accepted and verified: SSL is automatic for free subdomains, files moved from a subfolder into htdocs, .htaccess created from the GitHub copy, then every page/asset/header checked on the live site.</div>
 <h2>Exchange 7 — Testing feedback, redesign, review, documentation</h2><p class='meta'>2026-12-04 13:28:34 UTC</p>
-<p><b>Prompt (exact):</b></p><div class='prompt'>проверь файл 
+<p><b>Prompt — English translation / clarified wording</b> <span class='meta'>(written afterwards for readability; not sent to the AI)</span>:</p><div class='clar'>(Attached: screenshot of the course rule &quot;Full AI use allowed&quot;.)
+Check the assignment file: what exactly must be submitted to Kibo — do I need to prepare the report and the AI evidence? If so, give me a complete guide on what to submit and what to do.
+My classmate Nurislam Syrgabaev has already tested the site: everything works correctly, but the design is not attractive.
+You may also draft my reflection — the instructor allowed AI to write it, and the assignment says &quot;Full AI use allowed&quot;.</div>
+<p><b>Original prompt — verbatim, unedited</b> <span class='meta'>(typed in Russian; exactly what the AI received)</span>:</p><div class='prompt'>проверь файл 
 там что нужно было отправить в кибо
 репорт, евиденс надо сделать?
 

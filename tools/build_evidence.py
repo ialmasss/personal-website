@@ -20,6 +20,46 @@ EVAL = [
 ]
 
 
+# English translation / clarified wording of each original prompt. Written afterwards for readability;
+# the AI received only the original text shown verbatim below each one.
+CLARIFIED = [
+    "(Attached: the TSIS #01 assignment PDF.)\nFollowing the requirements in this file, build the personal website. "
+    "Also create a Git repository, organise it into logical parts and make roughly 10–15 commits. "
+    "Follow every condition of the assignment and deploy the site to the hosting provider named in the file.",
+    "Here is my personal information for the website:\n"
+    "1. Name: Zhaksybay Almas (Жақсыбай Алмас). Faculty: SITE (School of Information Technology and Engineering); "
+    "major: Information Systems. School: Gymnasium No. 13, Aktau.\n"
+    "Completed disciplines: the 21 KBTU courses listed in the original (Calculus 1 … Software Engineering).\n"
+    "Projects: a real-time chat application and JobFlow.\n"
+    "Hobbies and achievements: football, reading books, the Altyn Belgi award.\n"
+    "Future plans: a master's degree abroad (Europe or USA), then work as a software engineer at a large company.\n"
+    "Contacts: e-mail and GitHub profile.\n"
+    "2. Repository for the project: https://github.com/ialmasss/personal-website",
+    "If I send you my hosting account credentials, can you do the deployment for me?",
+    "(Attached: screenshot of the InfinityFree SSL certificate page.)\nWhat should I do on this page? "
+    "Can you continue the deployment yourself from here?",
+    "(Pasted: terminal output of tools/deploy_ftp.py.)\nThe FTP upload failed with \"530 Login authentication failed\". "
+    "Alternatively, send me the files and I will upload them through the hosting website myself — "
+    "I could not find the SSL settings.",
+    "I have signed in to my hosting account in your built-in browser. Please complete the deployment yourself.",
+    "(Attached: screenshot of the course rule \"Full AI use allowed\".)\nCheck the assignment file: what exactly must be "
+    "submitted to Kibo — do I need to prepare the report and the AI evidence? If so, give me a complete guide on what "
+    "to submit and what to do.\nMy classmate Nurislam Syrgabaev has already tested the site: everything works "
+    "correctly, but the design is not attractive.\nYou may also draft my reflection — the instructor allowed AI to "
+    "write it, and the assignment says \"Full AI use allowed\".",
+]
+
+SUMMARY = [
+    ("T1, T3, T4, T6, T8", "Build the whole project from the assignment", "Docs T1–T3, 7 pages, i18n, checks, repo with commits", "Accepted; later found the PDF was read only partly → re-read"),
+    ("T2, T5", "Fill in real personal content in 3 languages", "Trilingual content; projects from my READMEs", "Accepted after my review; check C-04 corrected"),
+    ("T8", "Delegate deployment with my password", "Refused for security; safer options", "Accepted"),
+    ("T8", "Understand the SSL page", "Wrong .com domain identified; free subdomain used", "Accepted"),
+    ("T6, T8", "Fix FTP 530 failure", "Script stops on 530; manual-upload folders", "Corrected (script was unsafe)"),
+    ("T8", "Finish deployment in the browser", "Files moved to htdocs, .htaccess, live checks", "Accepted, verified on live site"),
+    ("T6, T7", "Submission, redesign after user test, reflection", "Redesign, review R-1…R-5, report, evidence", "Accepted with verification"),
+]
+
+
 def text_of(content):
     if isinstance(content, str):
         return content
@@ -83,6 +123,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #c
 .prompt{background:#eef2ff;border-left:4px solid #4338ca;padding:8px 12px;white-space:pre-wrap;font-family:Consolas,monospace;font-size:9.5pt}
 .reply{background:#f8fafc;border-left:4px solid #0f766e;padding:8px 12px;white-space:pre-wrap;font-size:10pt;margin:6px 0}
 .tools{font-family:Consolas,monospace;font-size:8.5pt;color:#334155;white-space:pre-wrap;background:#f1f5f9;padding:6px 10px}
+.clar{background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4338ca;padding:8px 12px;white-space:pre-wrap;font-size:10.5pt}
 .eval{background:#fffbeb;border-left:4px solid #d97706;padding:8px 12px}
 .meta{color:#555;font-size:9.5pt}
 </style></head><body>"""]
@@ -96,11 +137,22 @@ parts.append("<table><tr><th>Platform</th><td>Claude Code — Claude desktop app
 parts.append("<p>Each exchange shows the <b>exact prompt</b>, the assistant's <b>complete written responses</b>, the "
              "<b>actions</b> it performed with tools (commands, file edits, browser steps), and <b>my evaluation</b>. "
              "Raw tool outputs are omitted for length; they are in the exported transcript (available on request). "
-             "The AI-use record table and review decisions are in docs/05-ai-workflow.md.</p>")
+             "The AI-use record table and review decisions are in docs/05-ai-workflow.md.</p>"
+             "<p><b>About the prompts.</b> I typed my prompts in Russian, quickly, as in a normal working session. "
+             "For readability each exchange first gives an <i>English translation / clarified wording</i> that I wrote "
+             "afterwards; directly below it is the <i>original prompt, verbatim and unedited</i> (typos included) — "
+             "this original is exactly what the AI received.</p>")
+parts.append("<h2>Summary of exchanges</h2><table><tr><th>#</th><th>Tasks</th><th>Goal</th><th>Result</th><th>Decision</th></tr>"
+             + "".join(f"<tr><td>{i}</td>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>"
+                       for i, row in enumerate(SUMMARY[:len(exchanges)], 1)) + "</table>")
 for i, ex in enumerate(exchanges, 1):
     phase, evaluation = EVAL[i - 1] if i <= len(EVAL) else ("Follow-up", "Reviewed by me.")
     parts.append(f"<h2>Exchange {i} — {esc(phase)}</h2><p class='meta'>{esc(ex['time'][:19].replace('T', ' '))} UTC</p>")
-    parts.append("<p><b>Prompt (exact):</b></p><div class='prompt'>" + esc(ex["prompt"]) + "</div>")
+    if i <= len(CLARIFIED):
+        parts.append("<p><b>Prompt — English translation / clarified wording</b> <span class='meta'>(written afterwards for "
+                     "readability; not sent to the AI)</span>:</p><div class='clar'>" + esc(CLARIFIED[i - 1]) + "</div>")
+    parts.append("<p><b>Original prompt — verbatim, unedited</b> <span class='meta'>(typed in Russian; exactly what the AI "
+                 "received)</span>:</p><div class='prompt'>" + esc(ex["prompt"]) + "</div>")
     parts.append("<p><b>Response (complete text):</b></p>")
     for r in ex["replies"]:
         parts.append("<div class='reply'>" + esc(r) + "</div>")
