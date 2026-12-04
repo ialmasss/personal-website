@@ -30,7 +30,9 @@
       a.rel = "noopener noreferrer";
       a.appendChild(el("span", { "class": "visually-hidden" }, " " + I18N.t("ui.external")));
     } else {
-      a.href = href + "?lang=" + I18N.lang;
+      // keep any #anchor after the query string: page.html?lang=kk#section
+      var hash = href.indexOf("#");
+      a.href = hash === -1 ? href + "?lang=" + I18N.lang : href.slice(0, hash) + "?lang=" + I18N.lang + href.slice(hash);
     }
     return a;
   }
@@ -186,6 +188,9 @@
       if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
     });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
   }
 
   function initYear() {
@@ -253,8 +258,9 @@
         "?subject=" + encodeURIComponent(I18N.t("contact.subject")) +
         "&body=" + encodeURIComponent(body);
       status.textContent = I18N.t("contact.success");
+      // The form is not cleared: without a mail app the visitor can still copy the text
+      // and use the "Show e-mail" address instead.
       status.setAttribute("data-status-key", "contact.success");
-      form.reset();
     });
 
     var showBtn = document.getElementById("show-email");

@@ -183,7 +183,7 @@ window.SITE_CONTENT = {
         messageShort: "Хабарлама кемінде 10 таңбадан тұруы керек.",
         tooLong: "Мәтін тым ұзын."
       },
-      success: "Пошта бағдарламаңыз ашылды — хабарламаны сол жерден жіберіңіз.",
+      success: "Пошта бағдарламаңыз ашылуы керек — хабарламаны сол жерден жіберіңіз. Ештеңе ашылмаса, «Поштаны көрсету» батырмасын басыңыз.",
       subject: "Сайттан хабарлама",
       showEmail: "Поштаны көрсету",
       links: {
@@ -382,7 +382,7 @@ window.SITE_CONTENT = {
         messageShort: "Сообщение должно содержать не менее 10 символов.",
         tooLong: "Текст слишком длинный."
       },
-      success: "Открылась ваша почтовая программа — отправьте сообщение оттуда.",
+      success: "Сейчас должна открыться ваша почтовая программа — отправьте сообщение оттуда. Если ничего не произошло, нажмите «Показать e-mail».",
       subject: "Сообщение с сайта",
       showEmail: "Показать e-mail",
       links: {
@@ -581,7 +581,7 @@ window.SITE_CONTENT = {
         messageShort: "The message must be at least 10 characters long.",
         tooLong: "The text is too long."
       },
-      success: "Your mail app has opened — send the message from there.",
+      success: "Your mail app should open now — send the message from there. If nothing happened, use “Show e-mail”.",
       subject: "Message from website",
       showEmail: "Show e-mail",
       links: {
