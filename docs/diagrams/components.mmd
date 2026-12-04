@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph Browser
+        HTML["Pages<br/>index / education / portfolio /<br/>activities / plans / contact / 404"]
+        CSS["style.css<br/>tokens · layout · a11y"]
+        CONTENT["content.js<br/>SITE_CONTENT {kk, ru, en}"]
+        I18N["i18n.js<br/>detect · apply · switch · persist"]
+        MAIN["main.js<br/>nav · render lists · animations · form"]
+        LS[("localStorage<br/>lang")]
+        MAIL["Visitor's mail client"]
+    end
+    subgraph InfinityFree["InfinityFree (Apache)"]
+        HT[".htaccess<br/>HTTPS · headers · 404"]
+        FILES["htdocs/ static files"]
+    end
+
+    HT --> FILES --> HTML
+    HTML --> CSS
+    HTML --> CONTENT --> I18N
+    HTML --> MAIN
+    I18N <--> LS
+    MAIN -- "uses t() / onChange" --> I18N
+    MAIN -- "mailto:" --> MAIL

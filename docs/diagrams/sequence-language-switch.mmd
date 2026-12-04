@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant P as Page (education.html)
+    participant I as i18n.js
+    participant C as content.js (SITE_CONTENT)
+    participant S as localStorage
+
+    V->>P: open /education.html
+    P->>I: DOMContentLoaded → init()
+    I->>I: lang = URL ?lang || S.lang || navigator.language || "en"
+    I->>S: getItem("lang")
+    S-->>I: "ru"
+    I->>C: SITE_CONTENT["ru"]
+    C-->>I: dictionary
+    I->>P: fill [data-i18n], <title>, meta, <html lang="ru">
+    V->>P: click "ҚАЗ"
+    P->>I: setLanguage("kk") (default link navigation prevented)
+    I->>S: setItem("lang","kk")
+    I->>C: SITE_CONTENT["kk"]
+    I->>P: re-render text, lists, aria-current on switcher
+    I->>P: history.replaceState(?lang=kk), rewrite internal links
+    I-->>V: page now in Kazakh, same scroll position

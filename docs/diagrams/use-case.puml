@@ -1,0 +1,30 @@
+@startuml use-case
+left to right direction
+skinparam packageStyle rectangle
+actor Visitor
+actor "Keyboard / screen-reader user" as AT
+actor Author
+Visitor <|-- AT
+
+rectangle "Personal website" {
+  usecase "View introduction" as UC1
+  usecase "Read education" as UC2
+  usecase "Browse subjects & projects" as UC3
+  usecase "Read activities & plans" as UC4
+  usecase "Switch language (KK/RU/EN)" as UC5
+  usecase "Send contact message" as UC6
+  usecase "Validate form input" as UC7
+  usecase "Navigate with keyboard" as UC8
+  usecase "Update content & deploy" as UC9
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+UC6 ..> UC7 : <<include>>
+AT --> UC8
+Author --> UC9
+@enduml
