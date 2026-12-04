@@ -1,8 +1,14 @@
-# Reflection (400–600 words) — write this yourself
+# Reflection — TSIS #01 Personal Website
 
-Answer in your own words; the assignment grades your reflection, so do not paste AI text.
+*Almas Zhaksybay · Information Systems, SITE, KBTU · 2026-12-04*
+*Drafted with Claude Code (Claude Opus 5.5) under the course's "Full AI use allowed" rule, then reviewed and approved by me.*
 
-1. **First prompt → launch:** what did the first AI output get right, and what did you have to change?
-2. **What you verified yourself:** which tests, which translations, which review findings, and how.
-3. **Remaining limitations:** (see 04_Demo.txt) — which matter most and why.
-4. **Next improvement:** one concrete thing and how you would do it.
+My first prompt was very short: I attached the assignment PDF and asked the AI to build the website, split the repository into parts, make ten to fifteen commits and deploy it to the hosting named in the file. I expected it to generate a finished site immediately. Instead, the first useful result was an engineering skeleton: requirements with stable IDs, a privacy classification, a design document with UML diagrams, seven page templates, a translation engine and an automated check script. The most important decision was that it did not invent my biography. Every unknown fact became a `TODO:` marker, and the release check refused to pass until I replaced them. That changed how I saw the project: the website was the last step of a traceable process, not the first.
+
+Between the first prompt and the launch, four things changed. First, the content: I supplied my real education, the 21 subjects I have taken, my projects, hobbies and plans, and the project descriptions were taken from my own GitHub READMEs instead of being written from imagination. Second, the deployment: I made mistakes on InfinityFree — I first added a `.com` domain that I do not own, the FTP login was rejected, and the files were uploaded into a subfolder. We switched to the free subdomain `almaszhaksybay.infinityfree.me`, moved the files into `htdocs`, and discovered that free subdomains already have a system-wide SSL certificate. Third, the design: my classmate Nurislam tested the site and said that everything worked correctly but the design was not attractive. That feedback led to the second iteration with a gradient accent, a profile card, statistics, styled cards and a filter for the subjects. Fourth, the agentic review found real problems, for example links losing the language after an anchor and stale fallback titles, which were fixed.
+
+I verified the work in several independent ways. The script `node tests/check.mjs` checks that all three languages have the same keys, that no placeholder text is left, that every link and asset exists, that pages have titles, landmarks and labels, that no phone number or ID is published, and that the release stays under 300 KB. In the browser I tested language switching and persistence, the mobile menu, form validation messages in every language, keyboard focus, the 404 page, and dark and light themes at 375 px and 1280 px. On the live site I checked that every page and asset returns HTTP 200 with UTF-8, that HTTP redirects to HTTPS, that the security headers are present, and that Kazakh letters render correctly.
+
+Some limitations remain. The text is rendered by JavaScript, so a visitor without JavaScript sees only a notice and English titles. The contact form uses `mailto:` because PHP mail is not available on the free plan, so it depends on the visitor's mail application. InfinityFree may show a short browser check on the first visit and has daily resource limits. The Kazakh translation was reviewed by me, but a careful native editor could still improve the style.
+
+The next improvement I would make is server-side rendering of each language into static HTML files during a small build step. This would keep one content source while making every language visible to search engines and to visitors without JavaScript. The main lesson for me is that AI makes coding fast, but the value of the project comes from requirements, evidence and honest verification.
