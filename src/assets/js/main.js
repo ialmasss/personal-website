@@ -152,11 +152,98 @@
     document.querySelectorAll("[data-year]").forEach(function (n) { n.textContent = String(new Date().getFullYear()); });
   }
 
+  /* ---------- contact form ---------- */
+  var EMAIL_RE = /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/;
+
+  function contactAddress() {
+    if (!CONFIG.emailUser || !CONFIG.emailDomain || /TODO/.test(CONFIG.emailUser + CONFIG.emailDomain)) return "";
+    return CONFIG.emailUser + "@" + CONFIG.emailDomain;
+  }
+
+  // Returns an error key for the field or "" when valid. Values are trimmed and length-limited.
+  function validateField(field) {
+    var value = field.value.trim();
+    var max = Number(field.getAttribute("maxlength")) || 2000;
+    if (value.length > max) return "contact.errors.tooLong";
+    if (field.name === "name" && value.length < 2) return "contact.errors.nameRequired";
+    if (field.name === "email" && !EMAIL_RE.test(value)) return "contact.errors.emailInvalid";
+    if (field.name === "message" && value.length < 10) return "contact.errors.messageShort";
+    return "";
+  }
+
+  function showError(field, key) {
+    var out = document.getElementById(field.id + "-err");
+    field.setAttribute("aria-invalid", key ? "true" : "false");
+    if (out) {
+      out.textContent = key ? I18N.t(key) : "";
+      out.setAttribute("data-error-key", key);
+    }
+  }
+
+  function initContactForm() {
+    var form = document.getElementById("contact-form");
+    if (!form) return;
+    var fields = Array.prototype.slice.call(form.querySelectorAll("input, textarea"));
+    var status = document.getElementById("cf-status");
+
+    fields.forEach(function (field) {
+      field.addEventListener("blur", function () { if (field.value) showError(field, validateField(field)); });
+      field.addEventListener("input", function () {
+        if (field.getAttribute("aria-invalid") === "true") showError(field, validateField(field));
+      });
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      status.textContent = "";
+      var firstInvalid = null;
+      fields.forEach(function (field) {
+        var key = validateField(field);
+        showError(field, key);
+        if (key && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) { firstInvalid.focus(); return; }
+
+      var to = contactAddress();
+      if (!to) return;
+      var data = {};
+      fields.forEach(function (f) { data[f.name] = f.value.trim(); });
+      var body = data.message + "\n\n— " + data.name + " <" + data.email + ">";
+      window.location.href = "mailto:" + to +
+        "?subject=" + encodeURIComponent(I18N.t("contact.subject")) +
+        "&body=" + encodeURIComponent(body);
+      status.textContent = I18N.t("contact.success");
+      status.setAttribute("data-status-key", "contact.success");
+      form.reset();
+    });
+
+    var showBtn = document.getElementById("show-email");
+    var emailOut = document.getElementById("email-out");
+    if (showBtn && emailOut) {
+      showBtn.addEventListener("click", function () {
+        var addr = contactAddress();
+        emailOut.textContent = "";
+        if (addr) emailOut.appendChild(el("a", { href: "mailto:" + addr }, addr));
+        showBtn.hidden = true;
+      });
+    }
+
+    // Re-translate visible messages when the language changes.
+    I18N.onChange(function () {
+      form.querySelectorAll("[data-error-key]").forEach(function (n) {
+        var key = n.getAttribute("data-error-key");
+        n.textContent = key ? I18N.t(key) : "";
+      });
+      if (status.getAttribute("data-status-key") && status.textContent) status.textContent = I18N.t("contact.success");
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     if (!I18N || !window.SITE_CONTENT) return;
     I18N.onChange(renderAll);
     initNav();
     initYear();
+    initContactForm();
     I18N.init();
   });
 })();
