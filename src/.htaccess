@@ -1,0 +1,39 @@
+# InfinityFree (Apache) configuration for the personal website
+
+# --- Encoding: Kazakh and Cyrillic text must render correctly ---
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg
+
+# --- Force HTTPS (InfinityFree sits behind a proxy, so check both signals) ---
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Custom error page ---
+ErrorDocument 404 /404.html
+
+# --- No directory listings, hide dotfiles and docs ---
+Options -Indexes
+<FilesMatch "^\.|\.(md|mjs|log|bak|zip)$">
+  Require all denied
+</FilesMatch>
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# --- Caching: assets for a week, HTML always revalidated ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
