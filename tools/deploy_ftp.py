@@ -23,7 +23,11 @@ def connect(password):
         ftp.prot_p()
         print("Connected with TLS.")
         return ftp
-    except (ftplib.all_errors) as error:
+    except ftplib.error_perm as error:
+        # 530 = wrong username/password; switching to plain FTP would not help.
+        sys.exit(f"Login rejected: {error}. Check the password in Account -> FTP Details "
+                 "(new accounts can take a few minutes before FTP accepts it).")
+    except ftplib.all_errors as error:
         print(f"TLS connection failed: {error}")
         answer = input("Continue over UNENCRYPTED FTP? The password is sent in clear text. [y/N] ")
         if answer.strip().lower() != "y":

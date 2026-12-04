@@ -67,6 +67,7 @@ Environment (local): Windows 11, Chromium (Claude desktop browser pane), `python
 | D-02 | Planning | `.reveal` content would stay invisible if JS is disabled | `class="no-js"` on `<html>`, removed by i18n.js; CSS shows `.no-js .reveal` |
 | D-03 | Tooling | `git add` failed on Windows ("Filename too long") | `git config core.longpaths true` |
 | D-04 | Check C-04 | Tech names ("Spring Boot", stack labels) flagged as untranslated English | C-04 now skips `meta` and `skills` (`fix(test): …`) |
+| D-06 | Deployment | `deploy_ftp.py` offered plain FTP after a *wrong password* (530), not only after a TLS failure | 530 now stops with a clear message; plain-FTP fallback only for connection errors |
 | D-05 | Self-review | Russian text must not assume grammatical gender of the author | Neutral wording ("Гимназия окончена…", "Учусь…") |
 
 ## 6. Security and dependability review
