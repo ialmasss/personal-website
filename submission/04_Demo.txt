@@ -2,7 +2,7 @@ TSIS #01 — Personal website — Demo information
 
 Public HTTPS URL:     https://almaszhaksybay.infinityfree.me
 Repository:          https://github.com/ialmasss/personal-website
-Final commit:        FINAL_COMMIT
+Final commit:        d0433bd (tag v1.0.0; this file is committed after it)
 Release tag:         v1.0.0
 Launch date:         2026-12-04
 Test credentials:    none (no login is implemented)
