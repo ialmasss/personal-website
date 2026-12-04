@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# local secrets — never commit hosting credentials
+.env
+*.local
+ftp-credentials*
+# build / archives
+node_modules/
+release/
+*.zip
