@@ -238,6 +238,28 @@
     });
   }
 
+  /* ---------- entrance animations ---------- */
+  function initReveal() {
+    var items = document.querySelectorAll(".reveal");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(function (n) { n.classList.add("is-visible"); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (n, i) {
+      n.style.transitionDelay = Math.min(i, 4) * 60 + "ms";
+      observer.observe(n);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     if (!I18N || !window.SITE_CONTENT) return;
     I18N.onChange(renderAll);
@@ -245,5 +267,6 @@
     initYear();
     initContactForm();
     I18N.init();
+    initReveal();
   });
 })();
