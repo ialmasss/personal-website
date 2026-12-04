@@ -3,18 +3,18 @@
 ## 1. Requirements traceability
 | AC | Requirement(s) | Test(s) | Result (local) | Result (deployed) |
 |----|----------------|---------|----------------|-------------------|
-| AC-01 | FR-02, FR-11 | T-01, T-02 | Pass | ☐ |
-| AC-02 | FR-09, FR-10, NFR-09 | T-03, T-04 | Pass | ☐ |
-| AC-03 | FR-09 | T-05 | Pass | ☐ |
-| AC-04 | NFR-01, FR-11 | T-06, T-07 | Pass | ☐ |
-| AC-05 | FR-03, FR-04 | T-08 | Pass | ☐ |
+| AC-01 | FR-02, FR-11 | T-01, T-02 | Pass | Pass |
+| AC-02 | FR-09, FR-10, NFR-09 | T-03, T-04 | Pass | Pass |
+| AC-03 | FR-09 | T-05 | Pass | Pass |
+| AC-04 | NFR-01, FR-11 | T-06, T-07 | Pass | ☐ check on a phone |
+| AC-05 | FR-03, FR-04 | T-08 | Pass | Pass |
 | AC-06 | FR-07, NFR-05 | T-09 | Pass | ☐ |
 | AC-07 | FR-07 | T-10 | Partly: address assembled and shown via button; mail-client opening to verify on host | ☐ |
 | AC-08 | NFR-03 | T-11 | Pass | ☐ |
 | AC-09 | NFR-03, FR-13 | T-12, T-13 | Pass | ☐ |
 | AC-10 | FR-12 | T-14 | Pass (`/404.html`) | ☐ (Apache `ErrorDocument`) |
-| AC-11 | NFR-05 | T-15 | n/a locally | ☐ |
-| AC-12 | NFR-07 | T-16 | Pass (`ALL CHECKS PASSED`, no TODO) | ☐ |
+| AC-11 | NFR-05 | T-15 | n/a locally | Pass (http → https) |
+| AC-12 | NFR-07 | T-16 | Pass (`ALL CHECKS PASSED`, no TODO) | Pass |
 
 ## 2. Test cases
 Environment (local): Windows 11, Chromium (Claude desktop browser pane), `python -m http.server`, 2026-12-04.
@@ -34,13 +34,13 @@ Environment (local): Windows 11, Chromium (Claude desktop browser pane), `python
 | T-11 | Keyboard | Press Tab on page load, tab through page | Skip link appears first; visible focus outline everywhere | Pass |
 | T-12 | Alt text / labels | check C-09 | All images have `alt`, all fields have `<label>` | Pass |
 | T-13 | Reduced motion | Enable "reduce motion" in OS, reload | Content visible immediately, no animation | Pass (CSS + JS branch) |
-| T-14 | Error handling | Open `/404.html` and an unknown URL on host | Translated 404 page with home link | Pass locally |
-| T-15 | HTTPS | Open `http://<subdomain>` | 301 to `https://` | Deployed only |
+| T-14 | Error handling | Open `/404.html` and an unknown URL on host | Translated 404 page with home link | Pass locally and on host (`/nope` → HTTP 404, our page) |
+| T-15 | HTTPS | Open `http://almaszhaksybay.infinityfree.me/portfolio.html` | Redirect to `https://` | Pass (2026-12-04) |
 | T-16 | Automated release gate | `node tests/check.mjs` | `ALL CHECKS PASSED` | Pass |
 | T-17 | Error language re-render | Show an error in RU, switch to KK | Error text switches to Kazakh | Pass |
 | T-18 | Browser compatibility | Open site in Chrome, Firefox, Edge, Safari iOS | Same layout and behaviour | ☐ to do by author |
-| T-19 | Security headers | DevTools → Network → response headers on deployed site | CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy present | ☐ deployed |
-| T-20 | Kazakh glyphs on host | Open `?lang=kk` on deployed site | ә ғ қ ң ө ұ ү һ і render correctly | ☐ deployed |
+| T-19 | Security headers | Response headers of `/index.html` on deployed site | CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, HSTS present | Pass (2026-12-04) |
+| T-20 | Kazakh glyphs on host | Open `?lang=kk` on deployed site | ә ғ қ ң ө ұ ү һ і render correctly | Pass (2026-12-04), all files served `charset=utf-8` |
 | T-21 | Lighthouse | Chrome DevTools → Lighthouse (mobile) on deployed URL | Performance ≥ 90, Accessibility ≥ 90 | ☐ deployed |
 
 ## 3. Automated checks (`node tests/check.mjs`)
@@ -68,6 +68,8 @@ Environment (local): Windows 11, Chromium (Claude desktop browser pane), `python
 | D-03 | Tooling | `git add` failed on Windows ("Filename too long") | `git config core.longpaths true` |
 | D-04 | Check C-04 | Tech names ("Spring Boot", stack labels) flagged as untranslated English | C-04 now skips `meta` and `skills` (`fix(test): …`) |
 | D-06 | Deployment | `deploy_ftp.py` offered plain FTP after a *wrong password* (530), not only after a TLS failure | 530 now stops with a clear message; plain-FTP fallback only for connection errors |
+| D-07 | Deployment | Files first uploaded into `htdocs/1_upload_now/` instead of `htdocs/` | Moved all items into `htdocs/` with the File Manager |
+| D-08 | Deployment | FTP login rejected (530) | Uploaded via File Manager; `.htaccess` created in the File Manager editor from the GitHub copy |
 | D-05 | Self-review | Russian text must not assume grammatical gender of the author | Neutral wording ("Гимназия окончена…", "Учусь…") |
 
 ## 6. Security and dependability review

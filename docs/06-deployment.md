@@ -3,8 +3,8 @@
 ## 1. One-time setup (done by the author — do not share passwords)
 1. Sign up at <https://www.infinityfree.com> (free plan). Do **not** buy anything.
 2. **Create Account** → choose a free subdomain, e.g. `yourname.free.nf` (any free InfinityFree domain extension is fine).
-3. Control panel → **SSL Certificates** → request a free certificate for the subdomain and install it
-   (takes a few minutes after DNS propagates). Without it the HTTPS redirect in `.htaccess` will fail.
+3. SSL: **not needed for free subdomains** — InfinityFree says they are "automatically protected by a system-wide certificate"
+   (the SSL page refuses custom certificates for them). HTTPS worked immediately for `almaszhaksybay.infinityfree.me`.
 
 ## 2. Build the release
 ```bash
@@ -35,12 +35,14 @@ password manager, never in the repo) → upload the contents of `src/` into `/ht
 | Item | Value |
 |------|-------|
 | Public URL | `https://almaszhaksybay.infinityfree.me` |
-| Final commit | `git rev-parse --short HEAD` → `…` |
+| Final commit | see tag `v1.0.0` (`git rev-list -n 1 v1.0.0`) |
 | Release tag | `v1.0.0` |
-| Launch date | |
+| Launch date | 2026-12-04 |
 | Screenshots | `docs/screenshots/` |
 
 ## 6. Known hosting limitations (InfinityFree free plan)
+- FTP login was rejected (530) on launch day; the release was uploaded through the web File Manager instead.
+- `htdocs/` still contains InfinityFree's default `index2.html` and an empty `1_upload_now/` folder (harmless; `index.html` is served).
 - The first visit may show a short browser check (InfinityFree anti-bot JavaScript); automated tools such as
   Lighthouse or `curl` may see that page instead of the site.
 - PHP `mail()` is not available → contact form uses `mailto:` (DD-03).
