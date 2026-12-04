@@ -1,0 +1,13 @@
+TSIS #01 — Personal website — Demo information
+
+Public HTTPS URL:     https://<subdomain>
+Repository:          https://github.com/<username>/<repo>
+Final commit:        <git rev-parse --short HEAD>
+Release tag:         v1.0.0
+Launch date:         <YYYY-MM-DD>
+Test credentials:    none (no login is implemented)
+
+Known limitations:
+- Text is rendered by JavaScript; without JS a notice is shown (design decision DD-01).
+- Contact form opens the visitor's mail app (mailto:) because PHP mail() is unavailable on the InfinityFree free plan.
+- InfinityFree may show a brief anti-bot browser check on the first visit.
